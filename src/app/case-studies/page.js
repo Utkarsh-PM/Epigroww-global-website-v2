@@ -2,13 +2,15 @@ import CaseStudiesHero from "../../../components/case-studies/CaseStudiesHero";
 import CaseLedger from "../../../components/case-studies/CaseLedger";
 import CaseDossiers from "../../../components/case-studies/CaseDossiers";
 import PlaybookBand from "../../../components/case-studies/PlaybookBand";
+import CreativeFiles from "../../../components/case-studies/CreativeFiles";
+import SocialWorlds from "../../../components/case-studies/SocialWorlds";
 import CTA from "../../../components/shared/CTA";
 import { BreadcrumbJsonLd } from "../../../components/seo/JsonLd";
 
 export const metadata = {
   title: "Case Studies — Epigroww Global",
   description:
-    "Documented growth case studies from Epigroww Global — Mitchell USA, Armaf, Beardo, Dream Beauty, Sonrisa and Birra. The challenge, the strategies implemented, and the numbers they moved.",
+    "Documented growth case studies from Epigroww Global — Mitchell USA, Armaf, Beardo, Dream Beauty, Sonrisa and Birra — plus creative-for-commerce files for Plix, DaMENSCH, Anemone, Hume Health and more, and the social media portfolio. The challenge, the plays, and the numbers they moved.",
   keywords: [
     "marketing agency case studies",
     "performance marketing case study India",
@@ -17,6 +19,9 @@ export const metadata = {
     "Meta ads ROAS case study",
     "brand launch case study India",
     "Epigroww Global case studies",
+    "UGC ads case study India",
+    "creative for commerce",
+    "social media management portfolio",
   ],
   alternates: { canonical: "/case-studies" },
   openGraph: {
@@ -41,6 +46,8 @@ export default function CaseStudiesPage() {
       <CaseLedger />
       <CaseDossiers />
       <PlaybookBand />
+      <CreativeFiles />
+      <SocialWorlds />
       <CTA
         eyebrow="— Your file, next"
         heading="Tell us where the brand actually is. We'll tell you what we'd run."

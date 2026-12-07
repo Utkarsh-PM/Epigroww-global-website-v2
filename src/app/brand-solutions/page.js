@@ -5,11 +5,16 @@ import BrandStudios from "../../../components/service/BrandStudios";
 import BrandShowreelCard from "../../../components/service/BrandShowreelCard";
 import ServiceApproach from "../../../components/service/ServiceApproach";
 import ServiceVoices from "../../../components/service/ServiceVoices";
+import SocialPartner from "../../../components/service/SocialPartner";
+import CommerceFormats from "../../../components/service/CommerceFormats";
+import BriefDesk from "../../../components/service/BriefDesk";
+import CreativeScorecard from "../../../components/service/CreativeScorecard";
+import CreatorShoots from "../../../components/service/CreatorShoots";
 import CTA from "../../../components/shared/CTA";
 
 export const metadata = {
   title: "Brand Solutions — Epigroww Global",
-  description: "Creative sits at the top. From copy to TVC commercials, from influencer UGC to CGI — a creative house producing 100+ pieces of work every week.",
+  description: "Creative sits at the top. From copy to TVC commercials, from influencer UGC to CGI — plus creative for commerce (UGC, repurposing, static, AI video) and social media management for ten brand worlds.",
   alternates: { canonical: "/brand-solutions" },
 };
 
@@ -67,6 +72,11 @@ export default function BrandSolutionsPage() {
         intro="Whether it's a 6-second hook or a 90-second TVC, it ships from the same team — writers, art directors, film-makers, CGI artists, editors — all in the same Slack channel."
         items={CAPS}
       />
+      <SocialPartner />
+      <CommerceFormats />
+      <BriefDesk />
+      <CreativeScorecard />
+      <CreatorShoots />
       <ServiceApproach
         title="Creative sits at the top."
         subtitle="The operating philosophy"

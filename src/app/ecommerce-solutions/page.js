@@ -5,6 +5,7 @@ import ServiceApproach from "../../../components/service/ServiceApproach";
 import ServiceVoices from "../../../components/service/ServiceVoices";
 import FunnelStages from "../../../components/service/FunnelStages";
 import CTA from "../../../components/shared/CTA";
+import CreativeProofStrip from "../../../components/case-studies/CreativeProofStrip";
 
 export const metadata = {
   title: "Commerce Vertical — Epigroww Global",
@@ -141,6 +142,11 @@ export default function EcommerceSolutionsPage() {
         items={CAPS}
       />
       <FunnelStages />
+      <CreativeProofStrip
+        label="— Creative for commerce"
+        heading="UGC and statics, filed with results."
+        ids={["cc-anemone", "cc-dream-beauty", "cc-damensch", "cc-armaf"]}
+      />
       <ServiceApproach
         title="Competitor intelligence, embedded in everything."
         subtitle="Our approach"

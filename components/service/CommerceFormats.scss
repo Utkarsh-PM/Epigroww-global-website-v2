@@ -1,0 +1,375 @@
+/* ── Commerce formats + process ──────────────────────────────────────
+   The creative-for-commerce method, opening chapter. Four formats sit on
+   a ruled register with thin oversized numerals (the deck's own device);
+   the process runs as a drawn rail with five stations and closes on a
+   dark "loop" strip — the one place the cycle time is stated.
+   ─────────────────────────────────────────────────────────────────── */
+
+.cf {
+  position: relative;
+  padding: clamp(4.5rem, 9vw, 8rem) clamp(1.25rem, 3vw, 2.5rem);
+  background: var(--bg-alt);
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+  scroll-margin-top: 5rem;
+
+  --label-ink: rgba(var(--ink-rgb), 0.58);
+  html[data-theme="light"] & {
+    --label-ink: rgba(var(--ink-rgb), 0.66);
+    --ink-60: rgba(var(--ink-rgb), 0.7);
+  }
+
+  /* Off-axis bloom so the canvas carries some depth. */
+  &::before {
+    content: "";
+    position: absolute;
+    top: -20%;
+    left: -15%;
+    width: min(60vw, 820px);
+    height: min(60vw, 820px);
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(var(--brand-lime-rgb), 0.08) 0%,
+      rgba(var(--brand-lime-rgb), 0) 68%
+    );
+    pointer-events: none;
+  }
+}
+
+.cf-inner {
+  position: relative;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.6rem, 5vw, 4rem);
+}
+
+.cf-head {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  max-width: 60rem;
+}
+
+.cf-label {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--label-ink);
+}
+
+.cf-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5.4vw, 4.4rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+
+  .cf-word-wrap {
+    display: inline-flex;
+    overflow: hidden;
+    padding-right: 0.2em;
+    padding-bottom: 0.08em;
+    vertical-align: baseline;
+  }
+  .cf-word {
+    display: inline-block;
+    will-change: transform;
+
+    &.is-em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--accent);
+    }
+  }
+}
+
+.cf-lede {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--ink-60);
+  max-width: 54ch;
+}
+
+/* ── Formats register ──────────────────────────────────────────────── */
+
+.cf-formats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.2rem, 2.4vw, 2rem);
+
+  @media (max-width: 1000px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: 560px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cf-format {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 1.1rem;
+  border-top: 1.5px solid var(--ink);
+
+  .cf-format-num {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(2.6rem, 4.4vw, 3.6rem);
+    font-weight: 200;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--accent);
+  }
+  .cf-format-title {
+    font-family: var(--font-display);
+    font-size: 0.86rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .cf-format-body {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ink-60);
+  }
+}
+
+/* Light theme: --accent is navy there; the ink token reads the same and
+   keeps the thin numeral crisp on white. */
+html[data-theme="light"] .cf-format .cf-format-num {
+  color: var(--ink);
+}
+
+/* ── Process flow ──────────────────────────────────────────────────── */
+
+.cf-flow {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.6rem, 3vw, 2.4rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+.cf-flow-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.cf-flow-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+
+  em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+  }
+}
+
+.cf-steps-wrap {
+  position: relative;
+}
+
+.cf-rail {
+  position: absolute;
+  top: 1.15rem;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line-strong);
+  transform-origin: left center;
+
+  @media (max-width: 900px) {
+    display: none;
+  }
+}
+
+.cf-steps {
+  position: relative;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.6rem);
+
+  @media (max-width: 900px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-left: 1px solid var(--line-strong);
+    margin-left: 0.25rem;
+  }
+}
+
+.cf-step {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+
+  @media (max-width: 900px) {
+    padding: 0 0 1.5rem 1.4rem;
+    position: relative;
+
+    /* Station dot sitting on the vertical rule. */
+    &::before {
+      content: "";
+      position: absolute;
+      left: -4px;
+      top: 0.9rem;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+  }
+}
+
+.cf-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+
+  @media (max-width: 900px) {
+    justify-content: flex-start;
+  }
+}
+
+.cf-step-num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 200;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--bg-alt);
+  padding-right: 0.5rem;
+
+  @media (max-width: 900px) {
+    padding: 0;
+  }
+}
+
+.cf-step-node {
+  flex-shrink: 0;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--bg-alt);
+  border: 1px solid rgba(var(--accent-rgb), 0.7);
+
+  &.is-loop {
+    background: var(--brand-lime);
+    border-color: var(--brand-lime);
+    color: #141730;
+  }
+
+  /* Stacked layout: the vertical rule carries the sequence, so only the
+     closing loop node is kept. */
+  @media (max-width: 900px) {
+    display: none;
+
+    &.is-loop {
+      display: grid;
+      width: 1.9rem;
+      height: 1.9rem;
+      font-size: 0.8rem;
+    }
+  }
+}
+
+.cf-step-title {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.cf-step-body {
+  font-family: var(--font-body);
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--ink-60);
+}
+
+/* Dark loop strip — stays dark in both themes, like the deck. */
+.cf-loop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.9rem;
+  padding: clamp(1.1rem, 2.2vw, 1.5rem) clamp(1.2rem, 2.6vw, 1.9rem);
+  background: #121428;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #f0f0f0;
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-size: clamp(0.92rem, 1.2vw, 1.02rem);
+  line-height: 1.55;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 16px 36px -24px rgba(0, 0, 0, 0.6);
+
+  .cf-loop-k {
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--brand-lime);
+  }
+  .cf-loop-flow {
+    font-weight: 600;
+  }
+  .cf-loop-body {
+    color: rgba(240, 240, 240, 0.78);
+  }
+  .cf-loop-cycle {
+    color: rgba(240, 240, 240, 0.78);
+
+    strong {
+      color: var(--brand-lime);
+      font-weight: 700;
+    }
+  }
+}
+
+/* Light theme: italic accent words get the site's lime highlighter (same
+   treatment globals.scss gives .serif), since --accent turns navy there. */
+html[data-theme="light"] {
+  .cf-heading .cf-word.is-em,
+  .cf-flow-title em {
+    color: var(--ink);
+    background-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      transparent 76%,
+      rgba(var(--brand-lime-rgb), 0.7) 76%,
+      rgba(var(--brand-lime-rgb), 0.7) 95%,
+      transparent 95%
+    );
+    background-repeat: no-repeat;
+    padding: 0 0.06em;
+  }
+}

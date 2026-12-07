@@ -9,7 +9,7 @@ const HEADS = [
 ];
 
 const TOTALS = [
-  { n: "₹60L+", l: "Annual media spend under management" },
+  { n: "₹5Cr+", l: "Annual media spend under management" },
   { n: "3.58 lacs", l: "New customers added for a single brand" },
   { n: "+2.2×", l: "Best ROAS lift inside six months" },
 ];
@@ -67,7 +67,7 @@ export default function CaseStudiesHero() {
           <span>
             <span className="dot" /> Case studies
           </span>
-          <span>Six brands · documented</span>
+          <span>Performance · Creative · Social</span>
         </div>
 
         <div className="csh-body">

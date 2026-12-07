@@ -7,6 +7,20 @@ const BRANDS_A = [
   "JCBL Group",
   "Cinegold",
   "Infinity Perfumes",
+  "Plix",
+  "DaMENSCH",
+  "Hume Health",
+  "Dermatouch",
+  "Boheco",
+  "Indulgeo",
+  "Anemone",
+  "Secret Temptation",
+  "Gourmax Foods",
+  "Oura Life",
+  "Freed World",
+  "Oshea PhytoDerma",
+  "Exactly Health",
+  "BeYour Story",
   "Shopify Partner",
   "Meta Business",
   "Google Ads",
@@ -31,7 +45,9 @@ export default function LogoBand() {
         <span>— 09 / Trusted</span>
         <span>Meta · Google · Amazon · Shopify certified</span>
       </div>
-      <MarqueeBand items={BRANDS_A} speed={42} />
+      {/* Duration scales with item count (was 42s for 9 names) so the scroll
+          pace stays the same after the creative + social clients were added. */}
+      <MarqueeBand items={BRANDS_A} speed={107} />
       <MarqueeBand items={BRANDS_B} speed={38} reverse accent />
     </section>
   );

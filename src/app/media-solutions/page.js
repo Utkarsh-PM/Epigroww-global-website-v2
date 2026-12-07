@@ -4,6 +4,7 @@ import ServiceApproach from "../../../components/service/ServiceApproach";
 import ServiceVoices from "../../../components/service/ServiceVoices";
 import ChannelMatrix from "../../../components/service/ChannelMatrix";
 import CTA from "../../../components/shared/CTA";
+import CreativeProofStrip from "../../../components/case-studies/CreativeProofStrip";
 
 export const metadata = {
   title: "Media Solutions — Epigroww Global",
@@ -93,6 +94,11 @@ export default function MediaSolutionsPage() {
         items={CAPS}
       />
       <ChannelMatrix />
+      <CreativeProofStrip
+        label="— Proof, from the Meta accounts"
+        heading="Creative that earned its spend."
+        ids={["cc-anemone", "cc-armaf", "cc-beardo", "cc-dream-beauty"]}
+      />
       <ServiceApproach
         title="Omni-channel. Data-backed. Creative-fueled."
         subtitle="The operating system"

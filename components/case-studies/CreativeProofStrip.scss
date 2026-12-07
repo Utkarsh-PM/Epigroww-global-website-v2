@@ -1,0 +1,189 @@
+/* ── Creative proof strip ────────────────────────────────────────────
+   A short ledger of real results dropped into service pages: heading on
+   the left, four filed results on the right. Cards are links into the
+   matching /case-studies file.
+   ─────────────────────────────────────────────────────────────────── */
+
+.cps {
+  padding: clamp(4rem, 8vw, 6.5rem) clamp(1.25rem, 3vw, 2.5rem);
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+
+  --label-ink: rgba(var(--ink-rgb), 0.58);
+  html[data-theme="light"] & {
+    --label-ink: rgba(var(--ink-rgb), 0.66);
+    --ink-60: rgba(var(--ink-rgb), 0.7);
+  }
+}
+
+.cps-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+  gap: clamp(1.8rem, 4vw, 4rem);
+  align-items: start;
+
+  @media (max-width: 1000px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cps-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  min-width: 0;
+
+  @media (min-width: 1001px) {
+    position: sticky;
+    top: 6.5rem;
+  }
+}
+
+.cps-label {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--label-ink);
+}
+
+.cps-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  max-width: 14ch;
+}
+
+.cps-all {
+  display: inline-flex;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid rgba(var(--brand-lime-rgb), 0.8);
+  transition: gap var(--dur-fast) var(--ease-out-quart);
+
+  &:hover {
+    gap: 0.8rem;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+}
+
+.cps-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.6vw, 1.2rem);
+  min-width: 0;
+
+  @media (max-width: 620px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  li {
+    min-width: 0;
+  }
+}
+
+.cps-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: clamp(1.1rem, 2vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-alt);
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color var(--dur-fast) var(--ease-out-quart),
+    transform var(--dur-fast) var(--ease-out-quart);
+
+  &:hover {
+    border-color: rgba(var(--accent-rgb), 0.55);
+    transform: translateY(-2px);
+
+    .cps-open {
+      color: var(--ink);
+    }
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+.cps-brand {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.cps-line {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--ink-60);
+}
+
+.cps-figs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.6rem;
+  margin-top: 0.4rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.cps-fig {
+  dt {
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--label-ink);
+    margin-bottom: 0.2rem;
+  }
+  dd {
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+}
+
+.cps-open {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--label-ink);
+  transition: color var(--dur-fast) var(--ease-out-quart);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cps-card,
+  .cps-all,
+  .cps-open {
+    transition: none;
+  }
+  .cps-card:hover {
+    transform: none;
+  }
+}
