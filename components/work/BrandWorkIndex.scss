@@ -1,0 +1,333 @@
+/* ── Brand work index (/work) ────────────────────────────────────────
+   Every brand from the three client decks, one card each: what we did
+   (service tags), the result on file, and links into the full case.
+   Cards keep their natural heights — a brand with three services and a
+   brand with one shouldn't be stretched to look the same.
+   ─────────────────────────────────────────────────────────────────── */
+
+.bwi {
+  position: relative;
+  padding: clamp(4.5rem, 8vw, 7rem) clamp(1.25rem, 3vw, 2.5rem);
+  background: var(--bg-alt);
+  border-top: 1px solid var(--line);
+
+  --label-ink: rgba(var(--ink-rgb), 0.58);
+  html[data-theme="light"] & {
+    --label-ink: rgba(var(--ink-rgb), 0.66);
+    --ink-60: rgba(var(--ink-rgb), 0.7);
+  }
+}
+
+.bwi-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.bwi-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(1.2rem, 4vw, 4rem);
+  align-items: end;
+
+  @media (max-width: 900px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.bwi-head-l {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.bwi-label {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--label-ink);
+}
+
+.bwi-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+
+  .bwi-word-wrap {
+    display: inline-flex;
+    overflow: hidden;
+    padding-right: 0.22em;
+    padding-bottom: 0.08em;
+    vertical-align: baseline;
+  }
+  .bwi-word {
+    display: inline-block;
+
+    &.is-em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--accent);
+    }
+  }
+}
+
+.bwi-lede {
+  font-family: var(--font-body);
+  font-size: clamp(0.98rem, 1.2vw, 1.06rem);
+  line-height: 1.62;
+  color: var(--ink-60);
+  max-width: 52ch;
+}
+
+/* ── Filters ───────────────────────────────────────────────────────── */
+
+.bwi-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.bwi-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.05rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50px;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink);
+  transition:
+    background var(--dur-fast) var(--ease-out-quart),
+    border-color var(--dur-fast) var(--ease-out-quart);
+
+  .bwi-filter-n {
+    font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--label-ink);
+    background: rgba(var(--ink-rgb), 0.06);
+    padding: 0.1rem 0.45rem;
+    border-radius: 50px;
+  }
+
+  &:hover {
+    border-color: rgba(var(--accent-rgb), 0.7);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  &.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+
+    .bwi-filter-n {
+      color: var(--on-accent);
+      background: rgba(20, 23, 48, 0.15);
+    }
+  }
+}
+
+html[data-theme="light"] .bwi-filter.is-active .bwi-filter-n {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ── Grid ──────────────────────────────────────────────────────────── */
+
+.bwi-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.6vw, 1.2rem);
+  align-items: start;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.bwi-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: clamp(1.1rem, 2vw, 1.45rem);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow:
+    0 1px 0 rgba(var(--ink-rgb), 0.03) inset,
+    0 14px 32px -26px rgba(0, 0, 0, 0.6);
+  transition: border-color var(--dur-fast) var(--ease-out-quart);
+
+  &:hover {
+    border-color: var(--line-strong);
+  }
+
+  /* Partners we run more than one service for get the warmer surface. */
+  &.is-multi {
+    background: linear-gradient(160deg, rgba(var(--brand-lime-rgb), 0.07) 0%, var(--bg) 55%);
+    border-color: rgba(var(--brand-lime-rgb), 0.28);
+  }
+}
+
+html[data-theme="light"] .bwi-card {
+  background: #ffffff;
+  box-shadow:
+    0 1px 0 rgba(20, 23, 48, 0.03) inset,
+    0 14px 32px -26px rgba(20, 23, 48, 0.3);
+
+  &.is-multi {
+    background: linear-gradient(160deg, rgba(var(--brand-lime-rgb), 0.22) 0%, #ffffff 55%);
+    border-color: rgba(20, 23, 48, 0.16);
+  }
+}
+
+.bwi-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.bwi-tag {
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.6rem;
+  border-radius: 40px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+
+  &.is-performance {
+    background: var(--brand-lime);
+    border-color: var(--brand-lime);
+    color: #141730;
+  }
+  &.is-creative {
+    background: rgba(var(--ink-rgb), 0.06);
+  }
+  &.is-social {
+    background: rgba(124, 99, 214, 0.22);
+    border-color: rgba(124, 99, 214, 0.45);
+  }
+}
+
+.bwi-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-top: 0.2rem;
+}
+
+.bwi-about {
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--ink-60);
+}
+
+.bwi-proofs {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+  margin-top: 0.2rem;
+}
+
+.bwi-proof {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+
+  dt {
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--label-ink);
+  }
+  dd {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--ink-90);
+    overflow-wrap: anywhere;
+
+    strong {
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+  }
+}
+
+.bwi-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-top: 0.2rem;
+}
+
+.bwi-link {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid rgba(var(--brand-lime-rgb), 0.7);
+
+  &:hover {
+    border-bottom-color: var(--ink);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bwi-filter,
+  .bwi-card {
+    transition: none;
+  }
+}
+
+/* Light theme: italic accent words get the site's lime highlighter. */
+html[data-theme="light"] .bwi-heading .bwi-word.is-em {
+  color: var(--ink);
+  background-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 76%,
+    rgba(var(--brand-lime-rgb), 0.7) 76%,
+    rgba(var(--brand-lime-rgb), 0.7) 95%,
+    transparent 95%
+  );
+  background-repeat: no-repeat;
+  padding: 0 0.06em;
+}

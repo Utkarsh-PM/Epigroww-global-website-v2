@@ -5,6 +5,7 @@ import ServiceVoices from "../../../components/service/ServiceVoices";
 import VisualShowcase from "../../../components/service/VisualShowcase";
 import ProjectShowcase from "../../../components/service/ProjectShowcase";
 import ModelMatrix from "../../../components/service/ModelMatrix";
+import AIVideoBand from "../../../components/service/AIVideoBand";
 import CTA from "../../../components/shared/CTA";
 
 export const metadata = {
@@ -165,6 +166,7 @@ export default function AISolutionsPage() {
         items={CAPS}
       />
       <ModelMatrix />
+      <AIVideoBand />
       <VisualShowcase
         label="— AI in production"
         title="Agents at"

@@ -6,7 +6,15 @@ import "./ResultsBand.scss";
 
 if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
+// The first six are taken verbatim from the Creative for Commerce client deck
+// (Nov 2026); the full files live on /case-studies.
 const RESULTS = [
+  { k: "8.4×", label: "ROAS · Armaf · Jul – Sep 2026" },
+  { k: "12.5×", label: "Top campaign ROAS · Armaf · Sep" },
+  { k: "5.21×", label: "ROAS, up from 0.45× · Anemone · 6 months" },
+  { k: "63%", label: "Of ad spend on our UGC, at 7× · Anemone" },
+  { k: "₹7.8 Cr", label: "Spend · Beardo · last 90 days" },
+  { k: "141,614", label: "Purchases at ₹552 · Beardo · 90 days" },
   { k: "3.4×", label: "Launch ROAS · Armaf fragrance" },
   { k: "+58%", label: "30-day retention · Cinegold OTT" },
   { k: "−37%", label: "Blended CAC · FMCG · NA" },
@@ -77,7 +85,7 @@ export default function ResultsBand() {
       <div className="rb-head">
         <span className="rb-label">— Proof · selected wins</span>
         <h2 className="rb-heading">
-          <span className="word-wrap"><span className="rb-head-word">Nine</span></span>{" "}
+          <span className="word-wrap"><span className="rb-head-word">Fifteen</span></span>{" "}
           <span className="word-wrap"><span className="rb-head-word">results</span></span>{" "}
           <span className="word-wrap"><span className="rb-head-word serif">the</span></span>{" "}
           <span className="word-wrap"><span className="rb-head-word serif">clients</span></span>{" "}

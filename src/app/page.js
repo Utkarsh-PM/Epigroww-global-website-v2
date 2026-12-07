@@ -7,6 +7,7 @@ import Pillars from "../../components/home/Pillars";
 import LivePulse from "../../components/home/LivePulse";
 import ProofInMotion from "../../components/home/ProofInMotion";
 import FeaturedWork from "../../components/home/FeaturedWork";
+import CreativeProofStrip from "../../components/case-studies/CreativeProofStrip";
 import Approach from "../../components/home/Approach";
 import GlobalFootprint from "../../components/home/GlobalFootprint";
 import Voices from "../../components/home/Voices";
@@ -24,6 +25,11 @@ export default function Home() {
       <Pillars />
       <LivePulse />
       <FeaturedWork />
+      <CreativeProofStrip
+        label="— On file · brand results"
+        heading="Real brands. Real numbers."
+        ids={["cc-anemone", "cc-armaf", "cc-beardo", "cc-damensch"]}
+      />
       <Approach />
       <GlobalFootprint />
       <Voices />
