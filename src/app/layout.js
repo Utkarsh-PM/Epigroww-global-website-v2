@@ -6,7 +6,33 @@ import Nav from "../../components/navigation/Nav";
 import MenuProvider from "../../components/navigation/MenuProvider";
 import Footer from "../../components/footer/Footer";
 import { GlobalJsonLd } from "../../components/seo/JsonLd";
+import { Inter, Lato, Poppins } from "next/font/google";
 import "./globals.scss";
+
+// Self-hosted via next/font: fonts ship from our own domain with the page,
+// Inter is preloaded, and fallback metrics are adjusted so text doesn't jump
+// when the real font arrives. Replaces the render-blocking Google Fonts
+// @import that used to chain CSS → Google CSS → font files.
+// latin-ext is required for Inter: it carries the ₹ glyph used site-wide.
+const inter = Inter({
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+  variable: "--font-inter",
+});
+const lato = Lato({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "700", "900"],
+  display: "swap",
+  variable: "--font-lato",
+  preload: false,
+});
+const poppins = Poppins({
+  subsets: ["latin", "latin-ext"],
+  weight: ["500", "600", "700", "800"],
+  display: "swap",
+  variable: "--font-poppins",
+  preload: false,
+});
 
 const SITE_URL = "https://epigrowwglobal.com";
 
@@ -106,7 +132,11 @@ const themeBootScript = `
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${lato.variable} ${poppins.variable}`}
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <GlobalJsonLd />

@@ -79,7 +79,7 @@ export default function VisionBlock() {
               ))}
             </p>
             <div className="vb-sign">
-              <img
+              <img loading="lazy" decoding="async"
                 src="https://res.cloudinary.com/dsauqv4va/image/upload/f_auto,q_auto,c_fill,g_face,w_240,h_240/epigroww-global-website/about/team/danish-abbasi"
                 alt="Danish Abbasi"
               />

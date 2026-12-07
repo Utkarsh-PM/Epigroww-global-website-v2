@@ -56,7 +56,6 @@
     }
     .ge-head-word {
       display: inline-block;
-      will-change: transform;
       &.serif {
         font-style: italic;
         font-weight: 500;
@@ -204,7 +203,6 @@
   padding: 0.4rem 0.8rem 0.4rem 0.55rem;
   border-radius: 40px;
   background: rgba(14, 16, 34, 0.85);
-  backdrop-filter: blur(8px);
   border: 1px solid var(--line-strong);
   color: var(--ink);
   font-family: var(--font-body);

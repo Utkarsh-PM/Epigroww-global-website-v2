@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import "lenis/dist/lenis.css";
 
 if (typeof window !== "undefined" && !gsap.core.globals().ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
@@ -12,12 +13,23 @@ export default function SmoothScrollProvider({ children }) {
   const lenisRef = useRef(null);
 
   useEffect(() => {
+    // Mobile browsers fire `resize` every time the address bar shows/hides
+    // mid-scroll. Each one used to trigger a full ScrollTrigger.refresh(),
+    // which re-measures every trigger and reads as a jump/flicker. Height-only
+    // changes on touch devices are now ignored; real width changes still refresh.
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
+    // Native scrolling on touch devices — smoothing touch input adds latency
+    // and fights momentum scrolling. Lenis only smooths wheel/trackpad input.
     const lenis = new Lenis({
-      duration: 1.6,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      wheelMultiplier: 0.9,
-      lerp: 0.08,
+      // `lerp` drives the smoothing (a `duration` setting is ignored when lerp
+      // is set). 0.1 is Lenis's own default: still silky, but it follows the
+      // wheel closely enough that the page never feels like it lags behind.
+      lerp: 0.1,
+      wheelMultiplier: 1,
       smoothWheel: true,
+      // We drive Lenis from GSAP's ticker below — one rAF loop, not two.
+      autoRaf: false,
     });
     lenisRef.current = lenis;
     // Expose for the route-change handler so it can hard-reset the smooth
@@ -35,51 +47,56 @@ export default function SmoothScrollProvider({ children }) {
     gsap.ticker.add(tickerFn);
     gsap.ticker.lagSmoothing(0);
 
+    // A ScrollTrigger.refresh() re-measures every trigger on the page. Doing
+    // that while the page is moving is what produced the mid-scroll jump /
+    // flicker, so refreshes are debounced and deferred until scrolling is idle.
+    let refreshTimer = 0;
     const refresh = () => {
       lenis.resize();
       ScrollTrigger.refresh();
     };
+    const scheduleRefresh = (delay = 250) => {
+      window.clearTimeout(refreshTimer);
+      refreshTimer = window.setTimeout(function run() {
+        if (lenis.isScrolling) {
+          refreshTimer = window.setTimeout(run, 200);
+          return;
+        }
+        refresh();
+      }, delay);
+    };
 
     // Refresh once the page is fully loaded (images/iframes settle)
     if (document.readyState === "complete") {
-      requestAnimationFrame(refresh);
+      scheduleRefresh(0);
     } else {
-      window.addEventListener("load", refresh, { once: true });
+      window.addEventListener("load", () => scheduleRefresh(0), { once: true });
     }
 
     // Refresh once webfonts finish loading — prevents stale measurements
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => {
-        requestAnimationFrame(refresh);
-      }).catch(() => {});
+      document.fonts.ready.then(() => scheduleRefresh(0)).catch(() => {});
     }
 
-    // Refresh on resize (debounced) — covers viewport changes + dev HMR repaints
-    let resizeRaf = 0;
-    const onResize = () => {
-      cancelAnimationFrame(resizeRaf);
-      resizeRaf = requestAnimationFrame(refresh);
-    };
-    window.addEventListener("resize", onResize);
+    // Window resizes are already handled by ScrollTrigger's own auto-refresh
+    // and Lenis's autoResize, so there is no extra resize listener here (it
+    // used to cause a second, redundant refresh on every resize).
 
-    // Refresh whenever the document height changes (deferred images, animations
-    // unmounting, fonts swapping, dev HMR class changes). This is the most
-    // important guard against the "blank space at bottom" issue.
+    // Refresh whenever the document height changes (deferred images, sections
+    // mounting, font swaps). This guards against the "blank space at the
+    // bottom" issue — now debounced and scroll-idle aware.
     let lastHeight = document.documentElement.scrollHeight;
     const ro = new ResizeObserver(() => {
       const h = document.documentElement.scrollHeight;
       if (Math.abs(h - lastHeight) > 4) {
         lastHeight = h;
-        cancelAnimationFrame(resizeRaf);
-        resizeRaf = requestAnimationFrame(refresh);
+        scheduleRefresh();
       }
     });
     ro.observe(document.body);
 
     return () => {
-      window.removeEventListener("load", refresh);
-      window.removeEventListener("resize", onResize);
-      cancelAnimationFrame(resizeRaf);
+      window.clearTimeout(refreshTimer);
       ro.disconnect();
       gsap.ticker.remove(tickerFn);
       lenis.destroy();

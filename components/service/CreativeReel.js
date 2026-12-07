@@ -90,9 +90,9 @@ export default function CreativeReel() {
                   rootMargin="400px"
                 />
               ) : t.imagePublicId ? (
-                <img src={cldImg(t.imagePublicId, t.w === 2 ? 1600 : 900)} alt={t.type} />
+                <img loading="lazy" decoding="async" src={cldImg(t.imagePublicId, t.w === 2 ? 1600 : 900)} alt={t.type} />
               ) : (
-                <img src={t.img} alt={t.type} />
+                <img loading="lazy" decoding="async" src={t.img} alt={t.type} />
               )}
               <div className="cr-tile-meta">
                 <span>{t.type}</span>

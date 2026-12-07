@@ -1,4 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Lato:wght@400;700;800;900&family=Poppins:wght@500;600;700;800&display=swap");
+/* Fonts are self-hosted through next/font in src/app/layout.js (exposed as
+   --font-inter / --font-lato / --font-poppins). */
 
 @tailwind base;
 @tailwind components;
@@ -8,13 +9,13 @@
 
 :root {
   /* Type system — Inter everywhere, Lato reserved for footer headings */
-  --font-display: "Inter", sans-serif;
-  --font-heading: "Inter", sans-serif;
-  --font-body: "Inter", sans-serif;
-  --font-serif: "Inter", sans-serif;
-  --font-footer: "Lato", sans-serif;
+  --font-display: var(--font-inter), "Inter", sans-serif;
+  --font-heading: var(--font-inter), "Inter", sans-serif;
+  --font-body: var(--font-inter), "Inter", sans-serif;
+  --font-serif: var(--font-inter), "Inter", sans-serif;
+  --font-footer: var(--font-lato), "Lato", sans-serif;
   /* Geometric sans matching the Epigroww Global logo wordmark */
-  --font-logo: "Poppins", "Inter", sans-serif;
+  --font-logo: var(--font-poppins), "Poppins", var(--font-inter), "Inter", sans-serif;
 
   --text-hero: clamp(3rem, 8.5vw, 7rem);
   --text-giant: clamp(4rem, 16vw, 18rem);
@@ -389,14 +390,19 @@ img, video { max-width: 100%; display: block; }
 
 ::selection { background: var(--accent); color: #141730; }
 
-/* Grain overlay — subtle on dark */
+/* Grain overlay — subtle on dark.
+   No mix-blend-mode: blending a full-viewport fixed layer forces the browser
+   to re-composite the whole screen against the content beneath on every
+   scroll frame (a major source of scroll jank). A plain low-opacity layer on
+   its own compositor layer reads the same and costs almost nothing. */
 .grain-overlay {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 999;
-  opacity: 0.05;
-  mix-blend-mode: overlay;
+  opacity: 0.035;
+  transform: translateZ(0);
+  contain: strict;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
 }
 

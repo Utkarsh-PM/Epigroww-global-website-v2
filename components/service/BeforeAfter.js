@@ -135,9 +135,9 @@ export default function BeforeAfter() {
             data-cursor="drag"
             data-cursor-label="Drag"
           >
-            <img className="ba-after" src={c.after} alt={`${c.client} — after`} draggable={false} />
+            <img decoding="async" className="ba-after" src={c.after} alt={`${c.client} — after`} draggable={false} />
             <div className="ba-before-wrap" style={{ width: `${pos}%` }}>
-              <img
+              <img decoding="async"
                 className="ba-before"
                 src={c.before}
                 alt={`${c.client} — before`}

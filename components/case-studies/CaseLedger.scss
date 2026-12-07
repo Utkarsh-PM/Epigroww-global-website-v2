@@ -87,7 +87,6 @@
   border-bottom: 1px solid var(--line);
   color: var(--ink);
   transition: color 0.35s var(--ease-soft);
-  will-change: transform, opacity;
 
   /* Wash that sweeps in from the left edge — the row's only hover ornament. */
   &::before {

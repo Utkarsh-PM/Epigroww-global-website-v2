@@ -13,6 +13,11 @@ export default function CustomCursor() {
     const dot = dotRef.current;
     const ring = ringRef.current;
     if (!dot || !ring) return;
+    // The cursor is hidden at <=1024px (CSS) and pointless on touch screens,
+    // so don't run its per-frame loop there at all.
+    if (!window.matchMedia("(min-width: 1025px) and (hover: hover) and (pointer: fine)").matches) {
+      return;
+    }
 
     const pos = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
     const mouse = { x: pos.x, y: pos.y };
@@ -31,13 +36,18 @@ export default function CustomCursor() {
     };
 
     const tick = () => {
-      pos.x += (mouse.x - pos.x) * speed;
-      pos.y += (mouse.y - pos.y) * speed;
+      const dx = mouse.x - pos.x;
+      const dy = mouse.y - pos.y;
+      // Ring has caught up with the pointer — skip the style write until the
+      // mouse moves again instead of touching the DOM every frame.
+      if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) return;
+      pos.x += dx * speed;
+      pos.y += dy * speed;
       rxSet(pos.x);
       rySet(pos.y);
     };
     gsap.ticker.add(tick);
-    window.addEventListener("mousemove", move);
+    window.addEventListener("mousemove", move, { passive: true });
 
     const hoverables = document.querySelectorAll("[data-cursor]");
     const listeners = [];

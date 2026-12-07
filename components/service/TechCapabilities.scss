@@ -64,7 +64,6 @@
   }
   .tc-head-word {
     display: inline-block;
-    will-change: transform;
     &.serif {
       font-family: var(--font-serif);
       font-style: italic;
@@ -267,7 +266,6 @@
   background: rgba(14, 16, 34, 0.85);
   border: 1px solid rgba(var(--accent-rgb), 0.35);
   border-radius: 6px;
-  backdrop-filter: blur(8px);
   font-family: "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
   font-size: 0.68rem;
   letter-spacing: 0.06em;

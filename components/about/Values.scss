@@ -40,7 +40,6 @@
   }
   .v-head-word {
     display: inline-block;
-    will-change: transform;
     &.serif {
       font-family: var(--font-serif);
       font-style: italic;
@@ -111,8 +110,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 0.6rem 1rem;
-  background: rgba(10, 10, 10, 0.6);
-  backdrop-filter: blur(8px);
+  background: rgba(10, 10, 10, 0.72);
   border-radius: 40px;
   color: #fff;
   font-family: var(--font-body);

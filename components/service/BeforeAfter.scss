@@ -45,7 +45,6 @@
   }
   .ba-head-word {
     display: inline-block;
-    will-change: transform;
     &.serif {
       font-style: italic;
       font-weight: 500;
@@ -129,7 +128,6 @@
   text-transform: uppercase;
   pointer-events: none;
   z-index: 2;
-  backdrop-filter: blur(8px);
   transition: left 0.1s linear;
 }
 

@@ -76,7 +76,7 @@ export default function ServiceVoices({ title = "What clients say.", voices = []
                 <div className="sv-card-by">
                   <div className="sv-card-author">
                     <div className="sv-card-avatar">
-                      <img src={avatar} alt="" />
+                      <img loading="lazy" decoding="async" src={avatar} alt="" />
                     </div>
                     <div>
                       <div className="sv-card-name">{v.name}</div>

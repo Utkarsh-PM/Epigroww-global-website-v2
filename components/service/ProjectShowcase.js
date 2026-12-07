@@ -77,6 +77,10 @@ export default function ProjectShowcase({
               start: "top top",
               end: () => `+=${cards.length * window.innerHeight * 0.8}`,
               pin: true,
+              // Desktop (Lenis drives the scroll in JS): pin with a transform so the
+              // pin never registers as a layout shift (CLS). Touch-only devices use
+              // native async scrolling, where "fixed" is the jitter-free choice.
+              pinType: ScrollTrigger.isTouch === 1 ? "fixed" : "transform",
               scrub: 1,
               pinSpacing: true,
               invalidateOnRefresh: true,

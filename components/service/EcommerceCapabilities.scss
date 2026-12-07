@@ -110,7 +110,6 @@
   }
   .ec-head-word {
     display: inline-block;
-    will-change: transform;
     &.serif {
       font-family: var(--font-serif);
       font-style: italic;

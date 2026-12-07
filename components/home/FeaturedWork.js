@@ -62,18 +62,26 @@ export default function FeaturedWork() {
       const track = trackRef.current;
       if (!track) return;
 
-      const distance = track.scrollWidth - window.innerWidth + 96;
+      // Measured on every refresh (invalidateOnRefresh) so the track always
+      // ends flush after a resize, font swap or late image load.
+      const distance = () => track.scrollWidth - window.innerWidth + 96;
 
       const tween = gsap.to(track, {
-        x: () => -distance,
+        x: () => -distance(),
         ease: "none",
         scrollTrigger: {
           trigger: ref.current,
           start: "top top",
-          end: () => `+=${distance + 200}`,
+          end: () => `+=${distance() + 200}`,
           pin: true,
+          // Desktop (Lenis drives the scroll in JS): pin with a transform so the
+          // pin never registers as a layout shift (CLS). Touch-only devices use
+          // native async scrolling, where "fixed" is the jitter-free choice.
+          pinType: ScrollTrigger.isTouch === 1 ? "fixed" : "transform",
           scrub: 1,
-          anticipatePin: 1,
+          // No `anticipatePin`: it pre-pins for native scroll velocity and,
+          // with Lenis smoothing the scroll, caused a visible jump/flicker as
+          // the section pinned and released.
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             if (progressRef.current) progressRef.current.style.transform = `scaleX(${self.progress})`;
@@ -141,7 +149,7 @@ export default function FeaturedWork() {
                       rootMargin="400px"
                     />
                   ) : (
-                    <img src={w.image} alt={w.project} />
+                    <img decoding="async" src={w.image} alt={w.project} />
                   )}
                   <div className="fw-card-tint" />
                 </div>

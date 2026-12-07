@@ -78,7 +78,7 @@ export default function OfficesList() {
           {OFFICES.map((o, i) => (
             <article key={o.city} className="ol-card">
               <div className="ol-card-img">
-                <img src={o.image} alt={o.city} />
+                <img loading="lazy" decoding="async" src={o.image} alt={o.city} />
                 <span className="ol-tz">{o.tz}</span>
               </div>
               <div className="ol-card-body">

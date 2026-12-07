@@ -42,7 +42,6 @@
   }
   .gf-head-word {
     display: inline-block;
-    will-change: transform;
     &.serif {
       font-family: var(--font-serif);
       font-style: italic;
@@ -157,8 +156,7 @@
   align-items: center;
   gap: 0.6rem;
   padding: 0.55rem 0.95rem;
-  background: rgba(14, 16, 34, 0.82);
-  backdrop-filter: blur(10px);
+  background: rgba(14, 16, 34, 0.88);
   border: 1px solid rgba(var(--accent-rgb), 0.25);
   border-radius: 40px;
   font-family: var(--font-body);

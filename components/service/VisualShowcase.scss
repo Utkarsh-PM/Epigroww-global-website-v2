@@ -54,7 +54,6 @@
   }
   .vs-head-word {
     display: inline-block;
-    will-change: transform;
     &.serif {
       font-family: var(--font-serif);
       font-style: italic;
@@ -112,8 +111,7 @@
   gap: 0.5rem;
   padding: 0.45rem 0.95rem;
   border-radius: 50px;
-  background: rgba(14, 16, 34, 0.78);
-  backdrop-filter: blur(10px);
+  background: rgba(14, 16, 34, 0.84);
   border: 1px solid rgba(var(--accent-rgb), 0.3);
   font-family: var(--font-body);
   font-size: 0.7rem;
@@ -193,8 +191,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.5rem 0.85rem;
-  background: rgba(14, 16, 34, 0.75);
-  backdrop-filter: blur(10px);
+  background: rgba(14, 16, 34, 0.82);
   border-radius: 40px;
   color: #f0f0f0;
   font-family: var(--font-body);

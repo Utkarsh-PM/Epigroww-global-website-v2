@@ -82,7 +82,7 @@ export default function Values() {
           <div className="v-media">
             {VALUES.map((v, i) => (
               <div key={i} className={`v-media-item ${active === i ? "is-active" : ""}`}>
-                <img src={v.image} alt="" />
+                <img loading="lazy" decoding="async" src={v.image} alt="" />
               </div>
             ))}
             <div className="v-media-caption">

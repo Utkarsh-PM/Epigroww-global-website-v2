@@ -144,7 +144,8 @@
   );
   z-index: 0;
   pointer-events: none;
-  filter: blur(12px);
+  /* No filter: blur — the radial gradient is already fully feathered, and a
+     blur here re-rasterised the glow every time the portrait animated. */
 }
 
 .manifesto-portrait-frame { position: relative; z-index: 1; }

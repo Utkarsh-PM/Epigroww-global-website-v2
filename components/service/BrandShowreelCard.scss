@@ -55,7 +55,6 @@
   }
   .bsc-head-word {
     display: inline-block;
-    will-change: transform;
     &.serif {
       font-family: var(--font-serif);
       font-style: italic;
@@ -115,8 +114,7 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.45rem 0.95rem;
-  background: rgba(10, 10, 10, 0.5);
-  backdrop-filter: blur(10px);
+  background: rgba(10, 10, 10, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 50px;
   font-family: var(--font-body);

@@ -85,7 +85,6 @@
   }
   .csp-word {
     display: inline-block;
-    will-change: transform;
 
     &.is-em {
       font-family: var(--font-serif);
@@ -128,7 +127,6 @@
     clamp(1.8rem, 3vw, 2.6rem) 0;
   border-bottom: 1px solid var(--line);
   border-right: 1px solid var(--line);
-  will-change: transform, opacity;
 
   &:last-child {
     border-right: none;

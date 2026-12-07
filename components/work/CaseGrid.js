@@ -166,7 +166,7 @@ export default function CaseGrid() {
                     rootMargin="400px"
                   />
                 ) : (
-                  <img src={c.image} alt={c.client} />
+                  <img loading="lazy" decoding="async" src={c.image} alt={c.client} />
                 )}
                 <span className="cg-case-year">{c.year}</span>
                 <span className="cg-case-cat">{c.category}</span>

@@ -58,6 +58,9 @@ export default function VideoBackground({
   const videoRef = useRef(null);
   const [shouldLoad, setShouldLoad] = useState(false);
   const [playing, setPlaying] = useState(false);
+  // True while the video is paused only because it is off-screen. The poster
+  // stays hidden in that state, so resuming never flashes the poster back in.
+  const autoPausedRef = useRef(false);
 
   // Lazy-mount the <video> src once the card nears the viewport. Avoids the
   // network/decoder cost of starting twelve players the instant the page
@@ -83,6 +86,35 @@ export default function VideoBackground({
     io.observe(node);
     return () => io.disconnect();
   }, [rootMargin]);
+
+  // Pause the decoder whenever the video scrolls out of view and resume when
+  // it comes back. Several looping videos decoding at once is a big part of
+  // scroll jank on mid-range laptops and phones. Only videos *we* paused are
+  // resumed, so a host's own pause control (e.g. "Pause reel") is respected.
+  useEffect(() => {
+    if (!shouldLoad) return undefined;
+    const node = wrapRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return undefined;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const v = videoRef.current;
+        if (!v) return;
+        const visible = entries.some((e) => e.isIntersecting);
+        if (!visible && !v.paused) {
+          autoPausedRef.current = true;
+          v.pause();
+        } else if (visible && autoPausedRef.current) {
+          autoPausedRef.current = false;
+          const p = v.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        }
+      },
+      // Generous horizontal margin: marquee tiles resume before they slide in.
+      { rootMargin: "150px 400px" }
+    );
+    io.observe(node);
+    return () => io.disconnect();
+  }, [shouldLoad]);
 
   const src = shouldLoad ? videoUrl(publicId) : undefined;
   const posterSrc = poster
@@ -120,7 +152,9 @@ export default function VideoBackground({
           tabIndex={-1}
           aria-hidden="true"
           onPlaying={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
+          onPause={() => {
+            if (!autoPausedRef.current) setPlaying(false);
+          }}
         />
       )}
     </div>

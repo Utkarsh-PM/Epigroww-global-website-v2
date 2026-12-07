@@ -69,7 +69,6 @@
   }
   .cg-head-word {
     display: inline-block;
-    will-change: transform;
     &.serif {
       font-family: var(--font-serif);
       font-style: italic;
@@ -231,7 +230,6 @@
   border-radius: 50px;
   background: rgba(14, 16, 34, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(8px);
 
   &::before {
     content: '';

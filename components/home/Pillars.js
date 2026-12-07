@@ -119,7 +119,7 @@ export default function Pillars() {
 
                 <div className="pillar-media">
                   <div className="pillar-media-frame">
-                    <img src={p.image} alt="" />
+                    <img loading="lazy" decoding="async" src={p.image} alt="" />
                     <div className="pillar-media-label">
                       <span>{p.title} pillar</span>
                       <span>↗</span>

@@ -87,7 +87,6 @@
   }
   .ps-head-word {
     display: inline-block;
-    will-change: transform;
     &.serif {
       font-family: var(--font-serif);
       font-style: italic;
@@ -265,7 +264,6 @@
   padding: 0.4rem 0.85rem;
   border-radius: 50px;
   background: rgba(20, 23, 48, 0.85);
-  backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.14);
   font-family: var(--font-display);
   font-size: 0.72rem;
